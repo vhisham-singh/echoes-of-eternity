@@ -23,7 +23,9 @@ Progress is stored locally in the browser. The Save Game menu action stores your
 
 ## Chapter I objective
 
-Meet Elder Rowan, investigate the ancient well, and recover the lost forest sigil. Random Hollow Wolf encounters can occur while exploring after speaking with Rowan.
+Meet Elder Rowan, win a battle against a Hollow Wolf, then return to the ancient well to recover the lost forest sigil. Hollow Wolf encounters can occur while exploring after speaking with Rowan.
+
+The village and battle scenes use original pixel art drawn by Canvas and CSS in a 3:2 handheld-game frame.
 
 ## Review and learning criteria
 
