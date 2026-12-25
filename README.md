@@ -4,11 +4,7 @@
 
 ## Play
 
-Open [`index.html`](index.html) in a modern browser. The game uses Canvas and browser local storage; no build tools or dependencies are required.
-
-Once GitHub Pages is enabled for the repository, the game will be available at:
-
-`https://vhisham-singh.github.io/echoes-of-eternity/`
+Play [Echoes of Eternity — Chapter I](https://vhisham-singh.github.io/echoes-of-eternity/) in a modern browser, or open [`index.html`](index.html) locally. The game uses Canvas and browser local storage; no build tools or runtime dependencies are required.
 
 ## Controls
 
@@ -42,6 +38,4 @@ Please share feedback with steps to reproduce, expected behavior, actual behavio
 
 ## Publishing
 
-To publish with GitHub Pages, open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save. GitHub will show the published URL in the Pages section after deployment.
-
-To publish a versioned release, open **Releases → Draft a new release**, choose a tag such as `v0.1.0`, add a title and summary, then publish. This repository does not yet have a release created.
+The playable site is deployed from the `main` branch with GitHub Pages. Find tagged builds and release notes on the [Releases page](https://github.com/vhisham-singh/echoes-of-eternity/releases).
