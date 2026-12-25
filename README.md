@@ -1,32 +1,34 @@
 # Echoes of Eternity
 
-**Version 1.0.0 — Chapter I: The First Awakening** is a complete, original browser RPG chapter with a handheld-inspired presentation, a story finale, and turn-based battles.
+**Version 1.1.0 — Chapter I: The First Awakening** expands the complete browser RPG chapter into an original, explorable isometric world with regional encounters and field-magic puzzles.
 
 ## Play
 
-Play [Echoes of Eternity — Chapter I](https://vhisham-singh.github.io/echoes-of-eternity/) in a modern browser, or open [`index.html`](index.html) locally. The game uses Canvas and browser local storage; no build tools or runtime dependencies are required.
+Play [Echoes of Eternity — Chapter I](https://vhisham-singh.github.io/echoes-of-eternity/) in a modern browser, or open [`index.html`](index.html) locally. The game is a single-player open-world browser RPG with an original isometric scene, roaming encounters, and no runtime dependencies.
 
 ## Controls
 
-- **WASD / Arrow keys:** Move around Willowbrook
+- **WASD / Arrow keys:** Explore the world
+- **Q / E:** Rotate the isometric view
+- **F:** Cast Lumen near a rune (4 MP); use Lumen in battle with the Magic command
 - **Space / Enter:** Talk, examine, and advance dialogue
-- **Touch controls:** Use the on-screen directional pad to move, Interact to talk or examine, and Menu to open the menu
+- **Touch controls:** Use the directional pad, Interact, Lumen, Rotate View, and Menu buttons
 - **Esc:** Open or close the menu
 - **Shift+S:** Save progress
 - **Menu → Load Game:** Reload the most recently saved checkpoint
-- **Battle buttons:** Fight, cast Lumen, use a Potion, or attempt to run
+- **Battle buttons:** Fight, cast Lumen, use a Potion, Guard against the next hit, or attempt to run
 
 Progress is stored locally in the browser. Use **Save Game** to save a checkpoint and **Load Game** to reload it. **New Journey** in the menu clears the save after confirmation; the ending screen also offers a restart.
 
 ## Chapter I objective
 
-Meet Elder Rowan, win a battle against a Hollow Wolf, recover the lost forest sigil from the ancient well, and return it to Rowan to finish the chapter. Ari can continue exploring after the ending; experience raises level, HP, MP, and battle strength through Level 5.
+Meet Elder Rowan, win a battle against a Hollow Wolf, awaken the well runes with Lumen, recover the forest sigil, and return it to Rowan. Then roam Whisperwood, Runestone Reach, and Moonfall Highlands, find Ranger Nemi, and relight the Runestone Beacon. Follow the old road east between the regions. Encounters change with each region, and Ari grows through Level 5.
 
-The village and battle scenes use original pixel art drawn by Canvas and CSS in a 3:2 handheld-game frame.
+The world uses original isometric 3D-style geometry drawn in Canvas; rotate the view as you explore. The eastbound trail connects the village to new regions and landmarks. This is a local single-player game, not an online MMO.
 
 ## Development check
 
-With Node.js installed, run `node --test tests/game-smoke.test.js` to check chapter progression, rewards, save controls, touch movement, and legacy saves. No package install is required.
+With Node.js installed, run `node --test tests/game-smoke.test.js` to check chapter progression, field magic, regional exploration, camera rotation, combat, save controls, and touch movement. No package install is required.
 
 ## Review and learning criteria
 
