@@ -11,6 +11,8 @@ function createGame(initialState = {}, randomValues = [0], rawSave) {
   const nodes = new Map();
   const events = {};
   const rectangles = [];
+  const polygons = [];
+  const battleMessages = [];
   let frame;
   let reloads = 0;
 
@@ -27,6 +29,7 @@ function createGame(initialState = {}, randomValues = [0], rawSave) {
           (this.listeners[type] ||= []).push(callback);
         },
         setPointerCapture() {},
+        getContext() {},
         emit(type, event = {}) {
           for (const callback of this.listeners[type] || []) callback(event);
           if (type === 'click' && this.onclick) this.onclick(event);
@@ -39,11 +42,37 @@ function createGame(initialState = {}, randomValues = [0], rawSave) {
   const directions = ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'].map((key) =>
     Object.assign(node(`move-${key}`), { dataset: { move: key } }),
   );
-  const commands = ['attack', 'magic', 'item', 'run'].map((key) =>
+  const commands = ['attack', 'magic', 'item', 'guard', 'run'].map((key) =>
     Object.assign(node(`command-${key}`), { dataset: { command: key } }),
   );
   node('canvas').getContext = () => ({
     fillStyle: '',
+    beginPath() {},
+    moveTo() {},
+    lineTo() {},
+    closePath() {},
+    fill() {
+      polygons.push(this.fillStyle);
+    },
+    stroke() {},
+    get fillStyle() {
+      return this._fillStyle;
+    },
+    set fillStyle(value) {
+      this._fillStyle = value;
+    },
+    get strokeStyle() {
+      return this._strokeStyle;
+    },
+    set strokeStyle(value) {
+      this._strokeStyle = value;
+    },
+    get lineWidth() {
+      return this._lineWidth;
+    },
+    set lineWidth(value) {
+      this._lineWidth = value;
+    },
     fillRect(x, y, width, height) {
       rectangles.push({ x, y, width, height, color: this.fillStyle });
     },
@@ -86,6 +115,8 @@ function createGame(initialState = {}, randomValues = [0], rawSave) {
     console: { error() {} },
     confirm: () => true,
     setTimeout(callback) {
+      const message = nodes.get('battleText')?.textContent || '';
+      if (message.includes('attacks for')) battleMessages.push(message);
       callback();
       return 1;
     },
@@ -94,8 +125,10 @@ function createGame(initialState = {}, randomValues = [0], rawSave) {
 
   return {
     commands,
+    battleMessages,
     events,
     node,
+    polygons,
     rectangles,
     storage,
     tick() {
@@ -161,7 +194,12 @@ test('completes Chapter I only after a Hollow Wolf victory and Rowan epilogue', 
   for (let frame = 0; frame < 6; frame++) game.tick();
   key(game, 'keyup', 'ArrowUp');
   game.node('touchInteract').emit('click');
-  assert.match(game.node('dialogue').innerHTML, /feel its warmth/);
+  assert.match(game.node('dialogue').innerHTML, /cast Lumen/);
+  key(game, 'keydown', 'Enter');
+  game.node('touchLumen').emit('click');
+  assert.equal(game.node('mp').textContent, 8);
+  game.node('touchInteract').emit('click');
+  assert.match(game.node('dialogue').innerHTML, /lift it from the well/);
   key(game, 'keydown', 'Enter');
   assert.equal(game.node('quest').textContent, 'Return to Elder Rowan with the forest sigil.');
 
@@ -208,7 +246,7 @@ test('supports scaled leveling, saved-game loading, restart, and old save positi
   assert.equal(completed.node('ending').style.display, 'none');
 
   const legacy = createGame({ px: 688, py: 612 });
-  assert.ok(legacy.rectangles.some((rect) => rect.color === '#5277b6' && rect.y === 434));
+  assert.equal(legacy.node('canvas').dataset.playerY, 612);
 });
 
 test('recovers from a corrupt local save through the New Journey menu action', () => {
@@ -224,7 +262,7 @@ test('recovers from a corrupt local save through the New Journey menu action', (
 test('touch movement stops on release and the touch menu remains usable', () => {
   const game = createGame();
   const right = game.node('move-ArrowRight');
-  const playerX = () => game.rectangles.filter((rect) => rect.color === '#5277b6').at(-1).x;
+  const playerX = () => Number(game.node('canvas').dataset.playerX);
   const initialX = playerX();
 
   let prevented = false;
@@ -243,7 +281,7 @@ test('touch movement stops on release and the touch menu remains usable', () => 
 
 test('player movement is blocked by house walls and tree trunks', () => {
   const treeGame = createGame({ px: 170, py: 370 });
-  const playerX = (game) => game.rectangles.filter((rect) => rect.color === '#5277b6').at(-1).x;
+  const playerX = (game) => Number(game.node('canvas').dataset.playerX);
   const treeStart = playerX(treeGame);
   key(treeGame, 'keydown', 'ArrowRight');
   for (let frame = 0; frame < 20; frame++) treeGame.tick();
@@ -290,4 +328,83 @@ test('magic, Potions, and escape preserve battle resource rules', () => {
   runner.commands.find((button) => button.dataset.command === 'run').emit('click');
   assert.equal(runner.node('battle').style.display, 'none');
   assert.equal(runner.node('gold').textContent, 25);
+});
+
+test('Guard halves exactly the next enemy attack and does not persist between turns', () => {
+  const guarded = createGame({
+    px: 170, py: 380, hp: 32, mp: 12, xp: 0, gold: 25, level: 1,
+    potions: 3, quest: 'sigil', talked: true, battles: 0,
+  }, [0, 0.8, 0.8]);
+  triggerBattle(guarded);
+  guarded.commands.find((button) => button.dataset.command === 'guard').emit('click');
+  assert.equal(guarded.node('hp').textContent, 27);
+  assert.ok(guarded.battleMessages.some((message) => /Ari guards! Hollow Wolf attacks for 5 damage/.test(message)));
+  guarded.commands.find((button) => button.dataset.command === 'attack').emit('click');
+  assert.equal(guarded.node('hp').textContent, 18);
+  assert.ok(guarded.battleMessages.some((message) => /Hollow Wolf attacks for 9 damage/.test(message)));
+});
+
+test('the open world follows Ari, changes regions, and allows camera rotation', () => {
+  const game = createGame();
+  assert.equal(game.node('canvas').dataset.zone, 'Willowbrook');
+  assert.ok(game.polygons.filter((color) => color === '#ad9563').length >= 15);
+  key(game, 'keydown', 'ArrowDown');
+  for (let frame = 0; frame < 60; frame++) game.tick();
+  key(game, 'keyup', 'ArrowDown');
+  key(game, 'keydown', 'ArrowRight');
+  for (let frame = 0; frame < 240; frame++) game.tick();
+  key(game, 'keyup', 'ArrowRight');
+  assert.ok(Number(game.node('canvas').dataset.playerX) > 760);
+  assert.equal(game.node('canvas').dataset.zone, 'Whisperwood');
+  key(game, 'keydown', 'e');
+  game.tick();
+  assert.equal(Number(game.node('canvas').dataset.cameraAngle), Math.PI / 2);
+  game.node('rotateLeft').emit('click');
+  game.tick();
+  assert.equal(Number(game.node('canvas').dataset.cameraAngle), 0);
+});
+
+test('regional exploration introduces region-specific enemies', () => {
+  const game = createGame({
+    px: 1570, py: 760, hp: 32, mp: 12, xp: 0, gold: 25, level: 1,
+    potions: 3, quest: 'sigil', talked: true, battles: 0,
+  });
+  assert.equal(game.node('canvas').dataset.zone, 'Runestone Reach');
+  triggerBattle(game);
+  assert.match(game.node('enemyName').textContent, /Stone Warden/);
+});
+
+test('Lumen awakens the sigil and the optional Runestone Beacon', () => {
+  const well = createGame({
+    px: 375, py: 330, hp: 32, mp: 12, xp: 0, gold: 25, level: 1,
+    potions: 3, quest: 'sigil', talked: true, battles: 1, sigil: false,
+  });
+  well.node('touchLumen').emit('click');
+  assert.equal(well.node('mp').textContent, 8);
+  const savedWell = JSON.parse(well.storage.value);
+  assert.equal(savedWell.sigilAwakened, true);
+  well.node('touchInteract').emit('click');
+  assert.match(well.node('dialogue').innerHTML, /lift it from the well/);
+
+  const beacon = createGame({
+    px: 1570, py: 760, hp: 32, mp: 12, xp: 0, gold: 25, level: 1,
+    potions: 3, quest: 'elder', talked: false, battles: 0, sideQuest: 'beacon',
+  });
+  beacon.node('touchLumen').emit('click');
+  assert.equal(beacon.node('mp').textContent, 8);
+  assert.equal(beacon.node('gold').textContent, 45);
+  assert.equal(beacon.node('xp').textContent, 10);
+  assert.equal(JSON.parse(beacon.storage.value).beaconAwakened, true);
+});
+
+test('Ranger Nemi offers and records the optional beacon quest', () => {
+  const ranger = createGame({
+    px: 1080, py: 540, hp: 32, mp: 12, xp: 0, gold: 25, level: 1,
+    potions: 3, quest: 'complete', talked: true, battles: 1, sigil: true,
+  });
+  ranger.node('touchInteract').emit('click');
+  assert.match(ranger.node('dialogue').innerHTML, /Runestone Beacon/);
+  key(ranger, 'keydown', 'Enter');
+  assert.match(ranger.node('sideQuest').textContent, /Reach Runestone Reach/);
+  assert.equal(JSON.parse(ranger.storage.value).sideQuest, 'beacon');
 });
