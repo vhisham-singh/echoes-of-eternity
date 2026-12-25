@@ -7,32 +7,157 @@
 <style>
 :root{--ink:#172033;--paper:#eee4b8;--blue:#5578b8;--red:#b94d52;--gold:#dfb95e}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101522;color:var(--ink);font-family:"Courier New",monospace}#game{width:min(960px,96vw);height:min(640px,92vh);min-height:520px;display:grid;grid-template-columns:1fr 250px;border:7px solid #554e3d;background:var(--paper);box-shadow:0 18px 60px #0009}#world{position:relative;overflow:hidden;border-right:5px solid #554e3d}canvas{width:100%;height:100%;display:block;image-rendering:pixelated}aside{padding:12px;background:#ddd2a8;overflow:auto}h1{margin:-12px -12px 10px;padding:12px 6px;background:#383d43;color:#f7edbd;text-align:center;font-size:19px}h2{font-size:14px;margin:10px 0 5px;border-bottom:2px solid #77735f}.box{background:#f3eccb;border:3px solid #77735f;padding:8px;margin-bottom:8px}.bar{height:9px;border:2px solid #3d3d3d;background:#3d3d3d;margin:4px 0}.bar i{display:block;height:100%;background:var(--red)}.mp i{background:var(--blue)}.xp i{background:#72a35c}#dialogue,#battle,#menu{position:absolute;display:none;border:4px solid #30323a;background:#edf0d2;box-shadow:6px 6px 0 #30323a55}#dialogue{left:20px;right:20px;bottom:18px;min-height:112px;padding:13px 15px;line-height:1.4}#dialogue b{display:block;margin-bottom:5px}#battle{inset:18px}#menu{inset:0;background:#181c29c9;place-items:center}#menu .panel{width:300px;padding:16px;border:5px solid #30323a;background:#eae2b9}button{font:14px "Courier New",monospace;background:#f4eccd;border:3px solid #77735f;margin:5px;padding:8px;cursor:pointer}#battleTop{height:60%;position:relative;background:linear-gradient(#8fb9c9 0 66%,#6d9262 66%)}#enemyName{position:absolute;right:80px;bottom:55px;color:#fff;text-shadow:2px 2px #30323a}#enemySprite{position:absolute;right:85px;bottom:75px;width:92px;height:92px;background:#6c607e;border:8px solid #40384d;box-shadow:inset -12px -12px #554967;image-rendering:pixelated}#enemySprite:before{content:"";position:absolute;left:-18px;top:-18px;width:24px;height:24px;background:#40384d;box-shadow:104px 0 #40384d}#enemySprite:after{content:"";position:absolute;left:25px;top:26px;width:10px;height:10px;background:#eee4b8;box-shadow:38px 0 #eee4b8,38px 38px #40384d,-18px 38px #40384d}#battleBottom{height:40%;display:grid;grid-template-columns:1fr 230px;background:#eae2b9;border-top:5px solid #30323a}#battleText{padding:12px;border-right:4px solid #30323a;font-size:17px;line-height:1.4}#battleCommands{padding:8px}#battleCommands button{display:block;width:100%;text-align:left}#toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:7px 11px;background:#30323a;color:#fff5cf;border:3px solid #fff5cf;opacity:0;transition:.2s}#toast.show{opacity:1}@media(max-width:760px){#game{grid-template-columns:1fr 190px}aside{font-size:11px}#battleBottom{grid-template-columns:1fr 180px}}
+#touchControls{display:none}
+#dialogue,#battle,#menu{z-index:2}
+@media(max-width:600px){#game{height:min(760px,96vh);min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(320px,1fr) 170px}#world{min-height:0;border-right:0;border-bottom:5px solid #554e3d}aside{padding:8px;font-size:11px}h1{font-size:16px}#battleBottom{grid-template-columns:1fr 140px}#battleText{font-size:13px;padding:8px}#battleCommands{padding:4px}#battleCommands button{font-size:12px;padding:6px;margin:3px 0}}
+@media(pointer:coarse){#touchControls{position:absolute;z-index:1;right:12px;bottom:12px;left:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;touch-action:none}.touch-pad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:4px;pointer-events:auto}.touch-pad button,#touchInteract,#touchMenu{width:48px;height:48px;margin:0;padding:0;border:3px solid #554e3d;background:#eee4b8dd;color:#172033;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}.touch-pad [data-move="ArrowUp"]{grid-column:2}.touch-pad [data-move="ArrowLeft"]{grid-column:1;grid-row:2}.touch-pad [data-move="ArrowDown"]{grid-column:2;grid-row:2}.touch-pad [data-move="ArrowRight"]{grid-column:3;grid-row:2}.touch-actions{display:grid;gap:6px;pointer-events:auto}#touchInteract,#touchMenu{width:68px;height:50px;font-size:12px}#touchControls button:active{background:#dfb95e}}
+:root{--ink:#18283d;--paper:#f5e9bf;--blue:#5277b6;--red:#b94d52;--gold:#dfb95e}
+body{background:radial-gradient(ellipse at center,#273b4a 0,#101522 75%)}
+#game{height:min(478.67px,calc(64vw - 161.33px));min-height:0;border:8px solid #33465a;background:#e8d9a8;box-shadow:0 0 0 4px #c79b4a,0 22px 60px #000b}
+#world{border-right:5px solid #34465a;background:#547b55}
+aside{padding:12px;background:linear-gradient(135deg,#e5d5a1,#cbbc88)}
+h1{background:linear-gradient(#344c63,#1d2e44);border-bottom:3px solid #d2a849;color:#fff0c0;text-shadow:2px 2px #101522}
+h2{color:#293c50;border-color:#b18b42}
+.box{background:#fff3ce;border:3px solid #58616a;box-shadow:inset 0 0 0 2px #dfbd64,2px 3px 0 #514c3c}
+.bar{height:11px;border:2px solid #263545;background:#30363b}
+.bar i{background:linear-gradient(90deg,#d64f4d,#ed8a5c)}
+.mp i{background:linear-gradient(90deg,#466cb0,#65a8d8)}
+.xp i{background:linear-gradient(90deg,#63944e,#a7c55b)}
+#dialogue,#battle,#menu,#ending{border:4px solid #34465a;background:#fff1c8;box-shadow:inset 0 0 0 2px #d9b75e,5px 6px 0 #17243599}
+#dialogue b{color:#34465a;border-bottom:2px solid #d9b75e;padding-bottom:4px}
+#battleTop{background:linear-gradient(180deg,#8bc5d1 0,#a9d2d1 55%,#91bd76 55%,#608958 100%);border-bottom:3px solid #35485a}
+#battleTop:after{content:"";position:absolute;left:8%;right:8%;bottom:15px;height:20px;background:linear-gradient(90deg,#719c61 0 20%,transparent 20% 27%,#719c61 27% 70%,transparent 70% 78%,#719c61 78%);opacity:.8}
+#enemySprite{z-index:1;background:linear-gradient(135deg,#84768d,#554960);border:5px solid #3e374d;box-shadow:inset -12px -12px #5d516c;clip-path:polygon(15% 0,32% 0,42% 15%,68% 15%,80% 0,94% 0,100% 23%,91% 34%,100% 58%,82% 62%,78% 100%,60% 100%,55% 74%,39% 74%,34% 100%,16% 100%,14% 62%,0 56%,7% 32%,0 20%)}
+#enemyName{z-index:2;padding:5px 8px;background:#20344bd9;border:2px solid #f2d580;color:#fff2c7;text-shadow:1px 1px #172033}
+#heroSprite{position:absolute;z-index:1;left:21%;bottom:15px;width:58px;height:88px;image-rendering:pixelated;filter:drop-shadow(3px 4px 0 #27394a)}
+#heroSprite span{position:absolute;display:block}
+#heroSprite .hero-cloak{left:7px;top:37px;width:44px;height:39px;border:4px solid #344c71;background:linear-gradient(90deg,#385b91,#698bd0 44%,#48679f);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+#heroSprite .hero-face{left:19px;top:15px;width:24px;height:27px;background:#d4a17b;border:3px solid #704b3c}
+#heroSprite .hero-hair{left:14px;top:8px;width:35px;height:15px;background:#684638;clip-path:polygon(8% 0,92% 0,100% 75%,72% 75%,65% 100%,42% 70%,0 85%)}
+#heroSprite .hero-boots{left:13px;top:72px;width:13px;height:12px;background:#453b3d;box-shadow:19px 0 #453b3d}
+#battleBottom{background:linear-gradient(135deg,#e7d7a7,#f4e7bd);border-top:4px solid #34465a}
+#battleText{color:#26374a}
+#battleCommands button,#menu button{border:3px solid #53606a;background:linear-gradient(#fff3ce,#e4d39e);box-shadow:inset 0 0 0 1px #fff9df,2px 2px 0 #78808a;color:#1c2c40}
+#battleCommands button:hover,#menu button:hover{background:linear-gradient(#fff7d9,#f0d789);border-color:#a17c37}
+button:focus-visible{outline:3px solid #e2ae3f;outline-offset:2px}
+#menu{background:#172435d9}
+#menu .panel{border:5px solid #34465a;background:#f2e3b1;box-shadow:inset 0 0 0 3px #d0a94e,6px 7px 0 #101522}
+#menu .panel{width:min(300px,92%);max-height:calc(100% - 24px);overflow:auto}
+#ending{position:absolute;z-index:4;inset:0;display:none;place-items:center;padding:14px;background:#172435e8;text-align:center}
+#ending .panel{width:min(390px,92%);padding:18px;border:5px solid #34465a;background:#f2e3b1;box-shadow:inset 0 0 0 3px #d0a94e,6px 7px 0 #101522}
+#ending h2{font-size:22px}
+#ending p{line-height:1.5}
+#endingStats{font-weight:bold;color:#34465a}
+#ending button{display:block;width:100%;margin:7px 0}
+#toast{background:#20344b;color:#fff2c7;border-color:#e5bd5d}
+@media(max-width:760px){#game{height:calc(64vw - 121.33px);grid-template-rows:calc(64vw - 137.33px)}}
+@media(max-width:600px){#game{height:auto;min-height:0;grid-template-rows:auto 170px}#world{aspect-ratio:3/2;border-right:0;border-bottom:5px solid #34465a}#battleTop{height:48%}#battleBottom{height:52%}#enemySprite{width:70px;height:70px;right:36px;bottom:34px}#enemyName{right:18px;bottom:10px;font-size:11px}#heroSprite{left:14%;bottom:8px;transform:scale(.75);transform-origin:bottom left}#battleText{font-size:12px;padding:6px}#battleCommands button{font-size:11px;padding:4px}}
 </style>
 </head>
 <body>
 <main id="game">
-<section id="world"><canvas id="canvas" width="704" height="640"></canvas><div id="toast"></div><div id="dialogue"></div><div id="battle"><div id="battleTop"><div id="enemySprite"></div><div id="enemyName"></div></div><div id="battleBottom"><div id="battleText">A wild Hollow appears!</div><div id="battleCommands"><button data-command="attack">Fight</button><button data-command="magic">Magic · 6 MP</button><button data-command="item">Potion × <span id="potions">3</span></button><button data-command="run">Run</button></div></div></div><div id="menu"><div class="panel"><h2>MENU</h2><button id="party">Party</button><button id="items">Items</button><button id="journal">Journal</button><button id="save">Save Game</button><button id="close">Close</button></div></div></section>
-<aside><h1>ECHOES OF ETERNITY</h1><h2>ADVENTURER</h2><div class="box"><b>Ari</b><br>Wayfarer · Level <span id="level">1</span><br>HP <span id="hp">32</span>/32<div class="bar"><i id="hpbar" style="width:100%"></i></div>MP <span id="mp">12</span>/12<div class="bar mp"><i id="mpbar" style="width:100%"></i></div>XP <span id="xp">0</span>/20<div class="bar xp"><i id="xpbar" style="width:0"></i></div>Gold <span id="gold">25</span></div><h2>COMPANIONS</h2><div class="box" id="companions">No companions yet.</div><h2>QUEST JOURNAL</h2><div class="box" id="quest">Find Elder Rowan in Willowbrook Village.</div></aside>
+<section id="world"><canvas id="canvas" width="720" height="480" aria-label="Willowbrook village game world"></canvas>
+<div id="touchControls" role="group" aria-label="Touch controls"><div class="touch-pad"><button type="button" data-move="ArrowUp" aria-label="Move up">▲</button><button type="button" data-move="ArrowLeft" aria-label="Move left">◀</button><button type="button" data-move="ArrowDown" aria-label="Move down">▼</button><button type="button" data-move="ArrowRight" aria-label="Move right">▶</button></div><div class="touch-actions"><button type="button" id="touchInteract">Interact</button><button type="button" id="touchMenu">Menu</button></div></div>
+<div id="toast" role="status" aria-live="polite"></div><div id="dialogue"></div>
+<div id="battle"><div id="battleTop"><div id="heroSprite" role="img" aria-label="Ari"><span class="hero-cloak"></span><span class="hero-face"></span><span class="hero-hair"></span><span class="hero-boots"></span></div><div id="enemySprite" role="img" aria-label="Hollow Wolf"></div><div id="enemyName"></div></div><div id="battleBottom"><div id="battleText">A wild Hollow appears!</div><div id="battleCommands"><button data-command="attack">Fight</button><button data-command="magic">Magic · 6 MP</button><button data-command="item">Potion × <span id="potions">3</span></button><button data-command="run">Run</button></div></div></div>
+<div id="menu"><div class="panel"><h2>MENU</h2><button id="party">Party</button><button id="items">Items</button><button id="journal">Journal</button><button id="save">Save Game</button><button id="load">Load Game</button><button id="restart">New Journey</button><button id="close">Close</button></div></div>
+<div id="ending" role="dialog" aria-modal="true" aria-labelledby="endingTitle"><div class="panel"><h2 id="endingTitle">CHAPTER I COMPLETE</h2><p>The forest sigil shines once more. With Willowbrook safe, Ari sets out toward the horizon.</p><p id="endingStats"></p><button type="button" id="continue">Continue Exploring</button><button type="button" id="newGame">Begin a New Journey</button></div></div>
+</section>
+<aside><h1>ECHOES OF ETERNITY</h1><h2>ADVENTURER</h2><div class="box"><b>Ari</b><br>Wayfarer · Level <span id="level">1</span><br>HP <span id="hp">32</span>/<span id="maxhp">32</span><div class="bar"><i id="hpbar" style="width:100%"></i></div>MP <span id="mp">12</span>/<span id="maxmp">12</span><div class="bar mp"><i id="mpbar" style="width:100%"></i></div>XP <span id="xp">0</span>/<span id="xpnext">20</span><div class="bar xp"><i id="xpbar" style="width:0"></i></div>Gold <span id="gold">25</span></div><h2>COMPANIONS</h2><div class="box" id="companions">No companions yet.</div><h2>QUEST JOURNAL</h2><div class="box" id="quest">Find Elder Rowan in Willowbrook Village.</div></aside>
 </main>
 <script>
-(()=>{const C=document.getElementById('canvas'),x=C.getContext('2d'),D=document.getElementById('dialogue'),B=document.getElementById('battle'),M=document.getElementById('menu'),T=document.getElementById('toast');const def={px:170,py:470,hp:32,mp:12,xp:0,gold:25,level:1,potions:3,quest:'elder',talked:false,battles:0,sigil:false};let s=Object.assign({},def,JSON.parse(localStorage.getItem('eoe-ch1-gba')||'{}')),keys={},battle=null,step=0,dialogueDone=null;
-const elder={x:510,y:210},well={x:375,y:330};function r(a,b,c,d,e){x.fillStyle=e;x.fillRect(a,b,c,d)}
-function ui(){for(const [id,val] of [['hp',s.hp],['mp',s.mp],['xp',s.xp],['gold',s.gold],['level',s.level],['potions',s.potions]])document.getElementById(id).textContent=val;document.getElementById('hpbar').style.width=s.hp/32*100+'%';document.getElementById('mpbar').style.width=s.mp/12*100+'%';document.getElementById('xpbar').style.width=s.xp/20*100+'%'}
-function save(){localStorage.setItem('eoe-ch1-gba',JSON.stringify(s));toast('Game saved')}function toast(v){T.textContent=v;T.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>T.className='',1800)}
-function world(){r(0,0,704,640,'#83a96d');r(0,400,704,100,'#c3ad75');r(300,0,110,640,'#c3ad75');[[35,85],[210,60],[520,70],[530,370],[50,350]].forEach((v,i)=>{r(v[0],v[1],150,115,'#734a38');r(v[0]+12,v[1]+16,126,99,i%2?'#c49b58':'#b98d52');r(v[0]+25,v[1]-24,100,25,'#594137');r(v[0]+58,v[1]+58,34,57,'#45382f')});for(let i=0;i<25;i++){let a=(i*113+20)%680,b=(i*97+40)%590;r(a+14,b+20,12,30,'#594735');r(a,b,42,32,'#3d7048')}r(350,300,90,52,'#77776a');r(360,290,70,16,'#aaa58b');r(364,258,8,35,'#77776a');r(420,258,8,35,'#77776a');r(358,253,70,8,'#aaa58b');r(elder.x-12,elder.y-18,24,38,'#d5cfb9');r(elder.x-8,elder.y-30,16,14,'#c49a78');r(elder.x-11,elder.y-34,22,8,'#dfe6dd');r(s.px-12,s.py-18,24,38,'#667fad');r(s.px-8,s.py-30,16,14,'#d3a77f');r(s.px-11,s.py-34,22,7,'#704d37');r(s.px-10,s.py+20,8,10,'#4d3b32');r(s.px+2,s.py+20,8,10,'#4d3b32')}
+(()=>{const C=document.getElementById('canvas'),x=C.getContext('2d'),D=document.getElementById('dialogue'),B=document.getElementById('battle'),M=document.getElementById('menu'),E=document.getElementById('ending'),T=document.getElementById('toast');const saveKey='eoe-ch1-gba',def={px:170,py:380,hp:32,mp:12,xp:0,gold:25,level:1,potions:3,quest:'elder',talked:false,battles:0,sigil:false};let savedState={},saveLoadError='';
+try{const saved=localStorage.getItem(saveKey);if(saved){const parsed=JSON.parse(saved);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new TypeError('Saved game must be an object.');savedState=parsed}}catch(error){saveLoadError='Saved game could not be loaded. Start a new journey from the menu.';console.error('Unable to load saved game.',error)}
+let s=Object.assign({},def,savedState),keys={},battle=null,step=0,dialogueDone=null;
+if(!Number.isFinite(s.px))s.px=def.px;if(!Number.isFinite(s.py))s.py=def.py;s.px=Math.max(16,Math.min(704,s.px));s.py=Math.max(28,Math.min(452,s.py));
+const elder={x:512,y:210},well={x:375,y:330};
+const houses=[[28,44,132,92,'#9b5845','#c89b60'],[199,28,134,94,'#486a8a','#d6b779'],[550,42,128,92,'#8e4f49','#c8a36a'],[28,356,126,90,'#527249','#c8a46d'],[558,350,128,96,'#8f6c42','#d1ae72']];
+const trees=[[8,158,'#386b47'],[69,177,'#477849'],[167,147,'#407348'],[275,164,'#477849'],[442,154,'#3f7048'],[496,164,'#477849'],[650,159,'#3c7049'],[692,230,'#477849'],[10,354,'#477849'],[177,352,'#3e7048'],[223,225,'#477849'],[430,220,'#3e7048'],[624,218,'#477849'],[205,354,'#477849'],[470,384,'#3d7048'],[520,408,'#477849'],[696,335,'#3c7049'],[464,76,'#477849'],[480,130,'#3c7049'],[628,298,'#477849']];
+const obstacles=[
+{x:38,y:69,w:112,h:67},{x:209,y:53,w:114,h:69},{x:560,y:67,w:108,h:67},
+{x:38,y:381,w:106,h:65},{x:568,y:375,w:108,h:71},
+...trees.map(([px,py])=>({x:px+14,y:py+13,w:12,h:18}))
+];
+function r(a,b,c,d,e){x.fillStyle=e;x.fillRect(a,b,c,d)}
+function maxHP(){return 32+(s.level-1)*6}function maxMP(){return 12+(s.level-1)*3}function xpToNext(){return 10+s.level*10}
+function ui(){for(const [id,val] of [['hp',s.hp],['maxhp',maxHP()],['mp',s.mp],['maxmp',maxMP()],['xp',s.xp],['xpnext',xpToNext()],['gold',s.gold],['level',s.level],['potions',s.potions]])document.getElementById(id).textContent=val;document.getElementById('hpbar').style.width=s.hp/maxHP()*100+'%';document.getElementById('mpbar').style.width=s.mp/maxMP()*100+'%';document.getElementById('xpbar').style.width=s.xp/xpToNext()*100+'%'}
+function gainXP(amount){s.xp+=amount;let leveledUp=false;while(s.level<5&&s.xp>=xpToNext()){s.xp-=xpToNext();s.level++;s.hp=maxHP();s.mp=maxMP();leveledUp=true}if(s.level>=5)s.xp=Math.min(s.xp,xpToNext());ui();return leveledUp}
+function updateQuest(){document.getElementById('quest').textContent=s.quest==='elder'?'Find Elder Rowan in Willowbrook Village.':s.quest==='sigil'?s.battles>0?'Return to the ancient well for the forest sigil.':'Defeat a Hollow Wolf, then return to the ancient well.':s.quest==='return'?'Return to Elder Rowan with the forest sigil.':'Chapter I complete — the forest sigil is safe.'}
+function save(){try{localStorage.setItem(saveKey,JSON.stringify(s));saveLoadError='';toast('Game saved')}catch(error){console.error('Unable to save game.',error);toast('Save failed. Check browser storage settings.')}}
+function loadGame(){if(saveLoadError){toast(saveLoadError);return}try{if(localStorage.getItem(saveKey))location.reload();else toast('No saved game found.')}catch(error){console.error('Unable to access saved game.',error);toast('Load failed. Check browser storage settings.')}}
+function showEnding(){document.getElementById('endingStats').textContent='Battles won: '+s.battles+' · Level '+s.level+' · Gold '+s.gold;E.style.display='grid'}
+function beginNewGame(){try{localStorage.removeItem(saveKey);saveLoadError=''}catch(error){console.error('Unable to clear saved game.',error);toast('Could not clear saved game. Check browser storage settings.');return}s=Object.assign({},def);keys={};battle=null;step=0;dialogueDone=null;D.style.display='none';B.style.display='none';M.style.display='none';E.style.display='none';updateQuest();ui();toast('A new journey begins!')}
+function toast(v){T.textContent=v;T.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>T.className='',1800)}
+function house(px,py,w,h,roof,wall){
+r(px+8,py+30,w-8,h-22,'#55423c');
+r(px,py+10,w,25,'#453642');
+r(px+8,py,w-16,24,roof);
+r(px+14,py+4,w-28,4,'#d4a85b');
+r(px+12,py+24,w-24,h-30,wall);
+r(px+12,py+24,w-24,6,'#f1d18a');
+r(px+20,py+43,17,17,'#34485b');r(px+23,py+46,11,11,'#80b9c6');r(px+22,py+51,13,3,'#dbe5bf');
+r(px+w-37,py+43,17,17,'#34485b');r(px+w-34,py+46,11,11,'#80b9c6');r(px+w-36,py+51,13,3,'#dbe5bf');
+r(px+w/2-10,py+h-29,20,29,'#594536');r(px+w/2-7,py+h-25,14,20,'#85613d');r(px+w/2+4,py+h-16,2,2,'#f0cf73');
+}
+function tree(px,py,shade){
+r(px-1,py+20,40,8,'#486347');
+r(px+15,py+13,10,20,'#654a35');
+r(px+3,py+2,34,25,shade);
+r(px+8,py-3,22,20,'#52814d');
+r(px+13,py+4,7,6,'#83a75b');r(px+26,py+12,6,5,'#759952');
+}
+function actor(px,py,coat,hair,skin){
+r(px-12,py+15,24,6,'#456347');
+r(px-10,py-18,20,27,coat);r(px-13,py-15,5,17,coat);r(px+8,py-15,5,17,coat);
+r(px-8,py-22,16,13,skin);r(px-10,py-27,20,8,hair);r(px-8,py-30,16,5,hair);
+r(px-5,py-12,10,3,'#e2bf68');r(px-9,py+8,7,8,'#493b39');r(px+2,py+8,7,8,'#493b39');
+r(px-4,py-19,2,2,'#29333b');r(px+3,py-19,2,2,'#29333b');
+}
+function blocked(px,py){const box={left:px-8,right:px+8,top:py+4,bottom:py+16};return obstacles.some(o=>box.left<o.x+o.w&&box.right>o.x&&box.top<o.y+o.h&&box.bottom>o.y)}
+function world(){
+r(0,0,720,480,'#557e54');
+for(let py=0;py<480;py+=32)for(let px=0;px<720;px+=48){
+const tone=(px/48+py/32)%3===0?'#5d8758':(px/48+py/32)%3===1?'#527b52':'#588153';
+r(px,py,48,32,tone);r(px+8,py+8,3,3,'#6f945b');r(px+34,py+20,2,3,'#426d4d');
+}
+r(0,278,720,64,'#bea064');r(0,278,720,4,'#8f754e');r(0,338,720,4,'#8f754e');
+r(326,0,68,342,'#bea064');r(326,0,4,342,'#8f754e');r(390,0,4,342,'#8f754e');
+for(let px=18;px<720;px+=94){r(px,301,3,2,'#d7bd7d');r(px+35,320,2,3,'#a78852')}
+houses.forEach(v=>house(...v));
+trees.forEach(v=>tree(v[0],v[1],v[2]));
+r(348,302,60,40,'#65705d');r(354,295,48,14,'#9b997f');
+r(360,289,30,26,'#777967');r(364,286,22,4,'#ddd0a0');r(365,291,12,8,'#35545a');r(376,292,3,7,'#b4d0ae');
+r(356,278,4,12,'#8a8061');r(404,278,4,12,'#8a8061');r(351,275,62,5,'#ddd0a0');
+actor(elder.x,elder.y,'#e2d7bc','#dddcc9','#c99470');
+actor(s.px,s.py,'#5277b6','#644735','#d3a17b');
+}
 function dialogue(title,text,done){D.innerHTML='<b>'+title+'</b>'+text+'<br><small>Press Enter / Space</small>';D.style.display='block';dialogueDone=done}
 function closeDialogue(){D.style.display='none';if(dialogueDone){let f=dialogueDone;dialogueDone=null;f()}}
-function interact(){if(D.style.display==='block'){closeDialogue();return}if(distance(s,elder)<76){if(!s.talked)dialogue('Elder Rowan','A shadow stirs near the western grove. Meet me at the ancient well, Ari.',()=>{s.talked=true;s.quest='sigil';document.getElementById('quest').textContent='Search the ancient well for the lost sigil.';ui();save()});else if(s.quest==='sigil')dialogue('Elder Rowan','The hollow creatures gather around the well. Defeat them and recover the sigil.');else if(s.quest==='complete')dialogue('Elder Rowan','The village is safe—for now. The echoes are awakening.')}
-else if(distance(s,well)<85&&s.talked&&s.quest==='sigil'){dialogue('Ancient Well','A lost forest sigil glows beneath the stones. It is yours—Chapter I is complete!',()=>{s.sigil=true;s.quest='complete';s.xp=Math.min(20,s.xp+20);s.gold+=15;document.getElementById('quest').textContent='Chapter I complete — return to Elder Rowan.';ui();save()})}else toast('Nothing here responds.')}
+function interact(){
+if(D.style.display==='block'){closeDialogue();return}
+if(distance(s,elder)<76){
+if(!s.talked)dialogue('Elder Rowan','A shadow stirs near the western grove. Meet me at the ancient well, Ari.',()=>{s.talked=true;s.quest='sigil';updateQuest();save()});
+else if(s.quest==='sigil')dialogue('Elder Rowan','The hollow creatures guard the well. Defeat a Hollow Wolf, then recover the sigil.');
+else if(s.quest==='return')dialogue('Elder Rowan','You recovered the forest sigil. Willowbrook can breathe again. Come, let us mark the first step of your journey.',()=>{s.quest='complete';updateQuest();save();showEnding()});
+else if(s.quest==='complete')dialogue('Elder Rowan','The forest is quiet again. Your next adventure awaits.',showEnding);
+}
+else if(distance(s,well)<85&&s.talked&&s.quest==='sigil'){
+if(s.battles<1){dialogue('Ancient Well','The lost sigil is guarded. Defeat a Hollow Wolf before returning to claim it.');return}
+dialogue('Ancient Well','A lost forest sigil glows beneath the stones. You lift it from the well and feel its warmth return to the forest.',()=>{s.sigil=true;s.quest='return';const leveledUp=gainXP(20);s.gold+=15;updateQuest();save();if(leveledUp)toast('Level '+s.level+'! Ari grows stronger.')});
+}
+else if(distance(s,well)<85&&s.quest==='return')dialogue('Ancient Well','The forest sigil is safe. Elder Rowan is waiting in the village.');
+else toast('Nothing here responds.');
+}
 function distance(a,b){return Math.hypot(a.px-b.x,a.py-b.y)}
-function startBattle(){battle={enemy:'Hollow Wolf',ehp:24,turn:true};B.style.display='block';document.getElementById('enemyName').textContent=battle.enemy+' — HP '+battle.ehp;document.getElementById('battleText').textContent='A wild Hollow Wolf appears!'}
-function command(type){if(!battle)return;if(!battle.turn)return;if(type==='run'){if(Math.random()<.5){endBattle('Ari escaped!')}else enemyTurn('The Hollow blocks the path!')}else if(type==='attack'){battle.ehp-=8;document.getElementById('battleText').textContent='Ari strikes for 8 damage!';afterPlayer()}else if(type==='magic'){if(s.mp>=6){s.mp-=6;battle.ehp-=14;document.getElementById('battleText').textContent='Ari casts Lumen for 14 damage!';afterPlayer()}else enemyTurn('Not enough MP!')}else if(type==='item'){if(s.potions>0){s.potions--;s.hp=Math.min(32,s.hp+16);document.getElementById('battleText').textContent='Ari drinks a Potion and restores 16 HP!';ui();afterPlayer()}else enemyTurn('No Potions remain!')}}
-function afterPlayer(){document.getElementById('enemyName').textContent=battle.enemy+' — HP '+Math.max(0,battle.ehp);ui();battle.turn=false;if(battle.ehp<=0)setTimeout(()=>{let gold=10+s.level*2;s.gold+=gold;s.xp+=10;s.battles++;if(s.xp>=20&&s.level===1){s.level++;s.xp-=20;s.hp=32;s.mp=12;toast('Level 2! Ari grows stronger.')}endBattle('Victory! Gained '+gold+' gold and 10 XP.')},550);else setTimeout(()=>enemyTurn(),650)}
-function enemyTurn(extra){battle.turn=false;let dmg=Math.floor(5+Math.random()*5);s.hp=Math.max(0,s.hp-dmg);ui();document.getElementById('battleText').textContent=(extra?extra+' ':'')+'The Hollow Wolf attacks for '+dmg+' damage!';if(s.hp<=0)setTimeout(()=>{s.hp=32;s.px=170;s.py=470;endBattle('Ari wakes in Willowbrook.');},700);else setTimeout(()=>{battle.turn=true;document.getElementById('battleText').textContent='Choose a command.'},700)}
+function startBattle(){battle={enemy:'Hollow Wolf',ehp:24+(s.level-1)*4,turn:true};battle.maxHp=battle.ehp;B.style.display='block';document.getElementById('enemyName').textContent=battle.enemy+' — HP '+battle.ehp;document.getElementById('battleText').textContent='A wild Hollow Wolf appears!'}
+function command(type){if(!battle||!battle.turn)return;if(type==='run'){if(Math.random()<.5)endBattle('Ari escaped!');else enemyTurn('The Hollow blocks the path!')}else if(type==='attack'){const damage=8+(s.level-1)*2;battle.ehp-=damage;document.getElementById('battleText').textContent='Ari strikes for '+damage+' damage!';afterPlayer()}else if(type==='magic'){if(s.mp>=6){const damage=14+(s.level-1)*3;s.mp-=6;battle.ehp-=damage;document.getElementById('battleText').textContent='Ari casts Lumen for '+damage+' damage!';afterPlayer()}else enemyTurn('Not enough MP!')}else if(type==='item'){if(s.potions>0){s.potions--;const restored=Math.min(16,maxHP()-s.hp);s.hp+=restored;document.getElementById('battleText').textContent='Ari drinks a Potion and restores '+restored+' HP!';ui();afterPlayer()}else enemyTurn('No Potions remain!')}}
+function afterPlayer(){document.getElementById('enemyName').textContent=battle.enemy+' — HP '+Math.max(0,battle.ehp);ui();battle.turn=false;if(battle.ehp<=0)setTimeout(()=>{const gold=10+s.level*2;s.gold+=gold;const leveledUp=gainXP(10);s.battles++;if(s.quest==='sigil')updateQuest();if(leveledUp)toast('Level '+s.level+'! Ari grows stronger.');endBattle('Victory! Gained '+gold+' gold and 10 XP.')},550);else setTimeout(()=>enemyTurn(),650)}
+function enemyTurn(extra){battle.turn=false;const dmg=Math.floor(3+s.level*2+Math.random()*5);s.hp=Math.max(0,s.hp-dmg);ui();document.getElementById('battleText').textContent=(extra?extra+' ':'')+'The Hollow Wolf attacks for '+dmg+' damage!';if(s.hp<=0)setTimeout(()=>{s.hp=maxHP();s.px=170;s.py=380;endBattle('Ari wakes in Willowbrook.');},700);else setTimeout(()=>{battle.turn=true;document.getElementById('battleText').textContent='Choose a command.'},700)}
 function endBattle(text){document.getElementById('battleText').textContent=text;setTimeout(()=>{B.style.display='none';battle=null;ui()},900)}
-function update(){if(D.style.display==='block'||M.style.display==='grid'||B.style.display==='block')return;let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);if(dx&&dy){dx*=.707;dy*=.707}s.px=Math.max(16,Math.min(688,s.px+dx*3));s.py=Math.max(28,Math.min(612,s.py+dy*3));step+=Math.abs(dx)+Math.abs(dy);if(step>380&&Math.random()<.018&&s.talked){step=0;startBattle()}}
+function update(){if(D.style.display==='block'||M.style.display==='grid'||B.style.display==='block'||E.style.display==='grid')return;let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);if(dx&&dy){dx*=.707;dy*=.707}const oldX=s.px,oldY=s.py,nextX=Math.max(16,Math.min(704,s.px+dx*3)),nextY=Math.max(28,Math.min(452,s.py+dy*3));if(!blocked(nextX,s.py))s.px=nextX;if(!blocked(s.px,nextY))s.py=nextY;step+=(Math.abs(s.px-oldX)+Math.abs(s.py-oldY))/3;if(step>380&&Math.random()<.018&&s.talked){step=0;startBattle()}}
+document.querySelectorAll('[data-move]').forEach(button=>{const key=button.dataset.move;button.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;button.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>button.addEventListener(type,()=>{keys[key]=false}))});document.getElementById('touchInteract').addEventListener('click',interact);document.getElementById('touchMenu').addEventListener('click',()=>{M.style.display=M.style.display==='grid'?'none':'grid'});addEventListener('blur',()=>{keys={}});
 addEventListener('keydown',e=>{keys[e.key]=true;keys[e.key.toLowerCase()]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='Escape')M.style.display=M.style.display==='grid'?'none':'grid';if((e.key===' '||e.key==='Enter')&&!e.repeat){if(B.style.display==='block'){}else interact()}if(e.shiftKey&&e.key.toLowerCase()==='s')save()});addEventListener('keyup',e=>{keys[e.key]=false;keys[e.key.toLowerCase()]=false});
-document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>command(b.dataset.command));[['close','close'],['party','party'],['items','items'],['journal','journal'],['save','save']].forEach(a=>{let id=a[0],mode=a[1];document.getElementById(id).onclick=()=>{if(mode==='close')M.style.display='none';else if(mode==='save')save();else toast(mode==='party'?'Party: Ari — Wayfarer':mode==='items'?('Items: Potion × '+s.potions):'Journal: The First Awakening')}});function loop(){update();world();requestAnimationFrame(loop)}ui();loop();})();
+document.querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>command(b.dataset.command));[['close','close'],['party','party'],['items','items'],['journal','journal'],['save','save'],['load','load']].forEach(a=>{const id=a[0],mode=a[1];document.getElementById(id).onclick=()=>{if(mode==='close')M.style.display='none';else if(mode==='save')save();else if(mode==='load')loadGame();else toast(mode==='party'?'Party: Ari — Level '+s.level:mode==='items'?('Items: Potion × '+s.potions):'Journal: The First Awakening')}});document.getElementById('restart').onclick=()=>{if(confirm('Start a new journey and clear the saved game?'))beginNewGame()};document.getElementById('continue').onclick=()=>{E.style.display='none'};document.getElementById('newGame').onclick=beginNewGame;function loop(){update();world();requestAnimationFrame(loop)}updateQuest();ui();if(s.quest==='complete')showEnding();if(saveLoadError)toast(saveLoadError);loop();})();
 </script>
 </body>
 </html>
