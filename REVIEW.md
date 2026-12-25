@@ -4,8 +4,8 @@ Use this guide to review Chapter I and provide concrete user criteria for future
 
 ## Suggested playtest
 
-1. Open the game and move around with WASD or the arrow keys.
-2. Find Elder Rowan and interact with Space or Enter.
+1. Open the game and move around with WASD or the arrow keys; on a touch device, try the on-screen directional pad.
+2. Find Elder Rowan and interact with Space or Enter, or tap Interact on a touch device.
 3. Walk around to encounter a Hollow Wolf.
 4. Try each battle command: Fight, Magic, Item, and Run.
 5. Return to the ancient well and interact after meeting Rowan.
@@ -37,4 +37,5 @@ Use this guide to review Chapter I and provide concrete user criteria for future
 - [ ] HP/MP and inventory remain valid after victory, defeat, and reload.
 - [ ] Quest progression can be completed in the intended order.
 - [ ] Keyboard focus and button interaction are usable.
+- [ ] Touch movement releases cleanly when a direction button is lifted or interrupted, and the touch Menu button opens the menu.
 - [ ] A tester's browser/device and reproduction steps are captured with each issue.

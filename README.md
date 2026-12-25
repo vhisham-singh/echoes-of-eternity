@@ -14,6 +14,7 @@ Once GitHub Pages is enabled for the repository, the game will be available at:
 
 - **WASD / Arrow keys:** Move around Willowbrook
 - **Space / Enter:** Talk, examine, and advance dialogue
+- **Touch controls:** Use the on-screen directional pad to move, Interact to talk or examine, and Menu to open the menu
 - **Esc:** Open or close the menu
 - **Shift+S:** Save progress
 - **Battle buttons:** Fight, cast Lumen, use a Potion, or attempt to run
@@ -32,7 +33,7 @@ When reviewing the prototype, consider:
 - **Combat balance:** Are enemy damage, Ari's HP/MP, Lumen's cost, Potion healing, rewards, and escape chance fair?
 - **Accessibility:** Is text readable, are controls explained, and can important actions be used without relying only on color or timing?
 - **Reliability:** Does saving and reloading preserve progress? Do menu, dialogue, battle, victory, and defeat states behave consistently?
-- **Mobile usability:** Do the layout and controls work on small screens? (Touch controls are a useful area for future feedback.)
+- **Mobile usability:** Do the layout and touch controls work on small screens?
 - **Learning value:** Can a beginner follow the inline HTML, CSS, and JavaScript and identify where movement, rendering, quests, and combat are implemented?
 
 Please share feedback with steps to reproduce, expected behavior, actual behavior, browser/device, and any suggested adjustment. User criteria should guide future changes; no user-specific criterion has been assumed in this prototype.
