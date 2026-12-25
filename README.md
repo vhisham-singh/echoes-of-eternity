@@ -1,6 +1,6 @@
 # Echoes of Eternity
 
-**Chapter I: The First Awakening** is a small, original browser RPG prototype with a classic handheld-inspired presentation and turn-based battles.
+**Version 1.0.0 — Chapter I: The First Awakening** is a complete, original browser RPG chapter with a handheld-inspired presentation, a story finale, and turn-based battles.
 
 ## Play
 
@@ -13,15 +13,20 @@ Play [Echoes of Eternity — Chapter I](https://vhisham-singh.github.io/echoes-o
 - **Touch controls:** Use the on-screen directional pad to move, Interact to talk or examine, and Menu to open the menu
 - **Esc:** Open or close the menu
 - **Shift+S:** Save progress
+- **Menu → Load Game:** Reload the most recently saved checkpoint
 - **Battle buttons:** Fight, cast Lumen, use a Potion, or attempt to run
 
-Progress is stored locally in the browser. The Save Game menu action stores your current progress on that device.
+Progress is stored locally in the browser. Use **Save Game** to save a checkpoint and **Load Game** to reload it. **New Journey** in the menu clears the save after confirmation; the ending screen also offers a restart.
 
 ## Chapter I objective
 
-Meet Elder Rowan, win a battle against a Hollow Wolf, then return to the ancient well to recover the lost forest sigil. Hollow Wolf encounters can occur while exploring after speaking with Rowan.
+Meet Elder Rowan, win a battle against a Hollow Wolf, recover the lost forest sigil from the ancient well, and return it to Rowan to finish the chapter. Ari can continue exploring after the ending; experience raises level, HP, MP, and battle strength through Level 5.
 
 The village and battle scenes use original pixel art drawn by Canvas and CSS in a 3:2 handheld-game frame.
+
+## Development check
+
+With Node.js installed, run `node --test tests/game-smoke.test.js` to check chapter progression, rewards, save controls, touch movement, and legacy saves. No package install is required.
 
 ## Review and learning criteria
 
